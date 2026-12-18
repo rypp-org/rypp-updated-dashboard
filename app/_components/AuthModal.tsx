@@ -320,7 +320,7 @@ export function AuthModal() {
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-6 shadow-2xl transition-all sm:p-8 z-10 my-8">
+      <div className="relative z-10 my-8 w-full max-w-md overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-[0_30px_90px_-35px_rgba(11,17,25,0.55)] transition-all sm:p-8">
         {/* Close Button */}
         <button
           type="button"
@@ -416,7 +416,7 @@ export function AuthModal() {
         )}
 
         {successMsg && (
-          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
+          <div role="status" className="mt-4 flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900">
             <CheckCircle2 className="size-4 shrink-0 text-emerald-600 mt-0.5" />
             <div className="flex-1">
               <p className="font-semibold">{successMsg}</p>
