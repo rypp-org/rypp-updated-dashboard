@@ -90,5 +90,5 @@ export const navLinks = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "About", href: "/about" },
   { label: "Career", href: "/#contact" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];

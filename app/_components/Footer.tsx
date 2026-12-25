@@ -13,7 +13,7 @@ const quick = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "About", href: "/about" },
   { label: "Career", href: "/#contact" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 const support = ["Help Center", "Booking Guide", "Cancellation Policy", "Terms & Conditions", "Privacy Policy"];
 const socials = [
