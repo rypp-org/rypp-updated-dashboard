@@ -1,66 +1,39 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Star } from "lucide-react";
 import { testimonials } from "../_lib/data";
-import { images } from "../_lib/images";
+import { Container } from "./ui";
 
 export function Testimonials() {
-  const [i, setI] = useState(0);
-  const t = testimonials[i];
-  const go = (d: number) => setI((v) => (v + d + testimonials.length) % testimonials.length);
-
   return (
-    <div className="relative overflow-hidden bg-brand text-white">
-      <Image src={images.redMountains} alt="" fill sizes="50vw" className="object-cover opacity-70 mix-blend-multiply grayscale" />
-      <div className="absolute inset-0 bg-gradient-to-r from-brand/70 via-brand/30 to-transparent" />
-      <div className="relative mx-auto flex h-full max-w-[664px] flex-col px-5 py-10 sm:px-8 md:ml-auto md:mr-0 md:pl-8 lg:pl-[max(2rem,calc((100vw-1328px)/2+2rem))] lg:pr-10">
-        <h2 className="text-[22px] font-bold sm:text-[26px] tracking-tight">What Our Riders Say</h2>
-        <p className="mt-1 text-[13px] text-white/90">Real people. Real journeys. Real freedom.</p>
-
-        <div className="relative mt-6" aria-live="polite">
-          <figure className="rounded-xl bg-white px-11 py-5 text-ink sm:px-12 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)]">
-            <blockquote className="min-h-[60px] text-[13px] leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
-            <figcaption className="mt-4 flex items-center gap-3">
-              <Image src={t.avatar} alt="" width={40} height={40} unoptimized className="size-10 rounded-full object-cover" />
-              <span className="text-[12px] leading-tight">
-                <span className="block font-bold">{t.name}</span>
-                <span className="text-muted">{t.role}</span>
-              </span>
-            </figcaption>
-          </figure>
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            aria-label="Previous testimonial"
-            className="absolute left-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-ink shadow transition hover:bg-blush"
-          >
-            <ChevronLeft className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            aria-label="Next testimonial"
-            className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-ink shadow transition hover:bg-blush"
-          >
-            <ChevronRight className="size-4" />
-          </button>
+    <section className="bg-white py-8 sm:py-10" aria-labelledby="rider-stories">
+      <Container>
+        <div className="flex items-end justify-between gap-4">
+          <h2 id="rider-stories" className="flex items-center gap-2 text-[24px] font-bold tracking-tight text-ink sm:text-[28px]">
+            <span className="h-6 w-1 rounded-full bg-brand" aria-hidden />
+            What Our Customers Say
+          </h2>
+          <span className="text-sm font-semibold text-brand">View All →</span>
         </div>
-
-        <div className="mt-4 flex justify-center gap-2" role="group" aria-label="Choose testimonial">
-          {testimonials.map((x, idx) => (
-            <button
-              key={x.name}
-              type="button"
-              onClick={() => setI(idx)}
-              aria-label={`Show testimonial ${idx + 1}`}
-              aria-current={idx === i}
-              className={`size-1.5 rounded-full transition ${idx === i ? "bg-white" : "bg-white/45 hover:bg-white/75"}`}
-            />
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {testimonials.slice(0, 3).map((t) => (
+            <li key={t.name} className="rounded-[22px] border border-line bg-white p-5 shadow-[0_10px_24px_-20px_rgba(11,17,25,0.4)]">
+              <div className="flex items-center gap-3">
+                <Image src={t.avatar} alt="" width={44} height={44} unoptimized className="size-11 rounded-full object-cover" />
+                <div>
+                  <p className="text-[14px] font-semibold text-ink">{t.name}</p>
+                  <p className="text-[12px] text-muted">{t.role}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-[13px] leading-relaxed text-ink/80">&ldquo;{t.quote}&rdquo;</p>
+              <p className="mt-3 flex gap-0.5 text-amber-400" aria-label="5 star rating">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="size-4 fill-current" aria-hidden />
+                ))}
+              </p>
+            </li>
           ))}
-        </div>
-      </div>
-    </div>
+        </ul>
+      </Container>
+    </section>
   );
 }
