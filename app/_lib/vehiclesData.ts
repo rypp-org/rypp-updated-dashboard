@@ -1,39 +1,39 @@
-export type VehicleCategory = "all" | "bike" | "scooter" | "car";
-export type FuelType = "Petrol" | "Diesel" | "Electric";
-export type TransmissionType = "Manual" | "Automatic";
+export type VehicleCategory = "all" | "bike" | "scooter" | "car"
+export type FuelType = "Petrol" | "Diesel" | "Electric"
+export type TransmissionType = "Manual" | "Automatic"
 
 export type Vehicle = {
-  id: string;
-  name: string;
-  category: "bike" | "scooter" | "car";
-  brand: string;
-  rating: number;
-  reviews: number;
-  pricePerDay: number;
-  fuelType: FuelType;
-  transmission: TransmissionType;
-  image: string;
-  featured?: boolean;
-};
+  id: string
+  name: string
+  category: "bike" | "scooter" | "car"
+  brand: string
+  rating: number
+  reviews: number
+  pricePerDay: number
+  fuelType: FuelType
+  transmission: TransmissionType
+  image: string
+  featured?: boolean
+}
 
 export type VehicleDetail = Vehicle & {
-  badge?: string;
-  engineCapacity: string;
-  maxPower: string;
-  maxTorque: string;
-  mileage: string;
-  seatingCapacity: string;
-  kerbWeight: string;
-  fuelTankCapacity: string;
-  brakingSystem: string;
-  gallery: string[];
-  description: string;
-  aboutText: string;
+  badge?: string
+  engineCapacity: string
+  maxPower: string
+  maxTorque: string
+  mileage: string
+  seatingCapacity: string
+  kerbWeight: string
+  fuelTankCapacity: string
+  brakingSystem: string
+  gallery: string[]
+  description: string
+  aboutText: string
   highlights: Array<{
-    title: string;
-    desc: string;
-  }>;
-};
+    title: string
+    desc: string
+  }>
+}
 
 export const ALL_VEHICLES: Vehicle[] = [
   {
@@ -333,7 +333,141 @@ export const ALL_VEHICLES: Vehicle[] = [
     transmission: "Manual",
     image: "/images/photos/v-creta.jpg",
   },
-];
+  // Paste these inside ALL_VEHICLES, just before its closing "];"
+  // Prices, ratings and review counts are sample values. Replace with your real ones.
+  {
+    id: "hero-splendor-plus",
+    name: "Hero Splendor Plus",
+    category: "bike",
+    brand: "Hero",
+    rating: 4.8,
+    reviews: 124,
+    pricePerDay: 449,
+    fuelType: "Petrol",
+    transmission: "Manual",
+    image: "/images/photos/hero-splendor-plus.jpg",
+  },
+  {
+    id: "hero-xpulse-200",
+    name: "Hero XPulse 200 4V",
+    category: "bike",
+    brand: "Hero",
+    rating: 4.6,
+    reviews: 92,
+    pricePerDay: 849,
+    fuelType: "Petrol",
+    transmission: "Manual",
+    image: "/images/photos/hero-xpulse-200.jpg",
+  },
+  {
+    id: "bajaj-pulsar-ns200",
+    name: "Bajaj Pulsar NS200",
+    category: "bike",
+    brand: "Bajaj",
+    rating: 4.6,
+    reviews: 135,
+    pricePerDay: 799,
+    fuelType: "Petrol",
+    transmission: "Manual",
+    image: "/images/photos/bajaj-pulsar-ns200.jpg",
+  },
+  {
+    id: "bajaj-dominar-400",
+    name: "Bajaj Dominar 400",
+    category: "bike",
+    brand: "Bajaj",
+    rating: 4.7,
+    reviews: 88,
+    pricePerDay: 1199,
+    fuelType: "Petrol",
+    transmission: "Manual",
+    image: "/images/photos/bajaj-dominar-400.jpg",
+  },
+  {
+    id: "honda-shine-125",
+    name: "Honda Shine 125",
+    category: "bike",
+    brand: "Honda",
+    rating: 4.5,
+    reviews: 101,
+    pricePerDay: 499,
+    fuelType: "Petrol",
+    transmission: "Manual",
+    image: "/images/photos/honda-shine-125.jpg",
+  },
+  {
+    id: "suzuki-access-125",
+    name: "Suzuki Access 125",
+    category: "scooter",
+    brand: "Suzuki",
+    rating: 4.6,
+    reviews: 118,
+    pricePerDay: 499,
+    fuelType: "Petrol",
+    transmission: "Automatic",
+    image: "/images/photos/suzuki-access-125.jpg",
+  },
+  {
+    id: "tvs-ntorq-125",
+    name: "TVS Ntorq 125",
+    category: "scooter",
+    brand: "TVS",
+    rating: 4.5,
+    reviews: 97,
+    pricePerDay: 529,
+    fuelType: "Petrol",
+    transmission: "Automatic",
+    image: "/images/photos/tvs-ntorq-125.jpg",
+  },
+  {
+    id: "maruti-dzire",
+    name: "Maruti Suzuki Dzire",
+    category: "car",
+    brand: "Maruti",
+    rating: 4.7,
+    reviews: 112,
+    pricePerDay: 2299,
+    fuelType: "Petrol",
+    transmission: "Manual",
+    image: "/images/photos/maruti-dzire.jpg",
+  },
+  {
+    id: "maruti-ertiga",
+    name: "Maruti Suzuki Ertiga",
+    category: "car",
+    brand: "Maruti",
+    rating: 4.6,
+    reviews: 104,
+    pricePerDay: 3199,
+    fuelType: "Petrol",
+    transmission: "Manual",
+    image: "/images/photos/maruti-ertiga.jpg",
+  },
+  {
+    id: "tata-nexon",
+    name: "Tata Nexon",
+    category: "car",
+    brand: "Tata",
+    rating: 4.7,
+    reviews: 87,
+    pricePerDay: 2799,
+    fuelType: "Petrol",
+    transmission: "Manual",
+    image: "/images/photos/tata-nexon.jpg",
+  },
+  {
+    id: "kia-seltos",
+    name: "Kia Seltos",
+    category: "car",
+    brand: "Kia",
+    rating: 4.7,
+    reviews: 95,
+    pricePerDay: 3299,
+    fuelType: "Diesel",
+    transmission: "Automatic",
+    image: "/images/photos/kia-seltos.jpg",
+  },
+]
 
 // --- Booking helpers (shared by the detail page and the booking page) ---
 
@@ -346,36 +480,48 @@ export const TIME_SLOTS = [
   "04:00 PM",
   "06:00 PM",
   "08:00 PM",
-];
+]
 
-export const SERVICE_FEE = 49;
+export const SERVICE_FEE = 49
 
 /** yyyy-mm-dd in local time (the format <input type="date"> uses) */
 export function toIsoDate(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 }
 
 /** today, plus a default pickup tomorrow and drop the day after */
 export function defaultTripDates() {
-  const today = new Date();
-  const pickup = new Date(today);
-  pickup.setDate(today.getDate() + 1);
-  const drop = new Date(today);
-  drop.setDate(today.getDate() + 2);
-  return { today: toIsoDate(today), pickup: toIsoDate(pickup), drop: toIsoDate(drop) };
+  const today = new Date()
+  const pickup = new Date(today)
+  pickup.setDate(today.getDate() + 1)
+  const drop = new Date(today)
+  drop.setDate(today.getDate() + 2)
+  return {
+    today: toIsoDate(today),
+    pickup: toIsoDate(pickup),
+    drop: toIsoDate(drop),
+  }
 }
 
 export function getVehicleDetails(id: string): VehicleDetail {
-  const base = ALL_VEHICLES.find((v) => v.id === id) || ALL_VEHICLES[0];
+  const base = ALL_VEHICLES.find((v) => v.id === id) || ALL_VEHICLES[0]
 
   // Tailored specs based on category & model
   if (base.category === "bike") {
     return {
       ...base,
       badge: "Popular Choice",
-      engineCapacity: base.id.includes("himalayan") ? "411 cc" : base.id.includes("duke") ? "249 cc" : "155 cc",
-      maxPower: base.id.includes("himalayan") ? "24.3 bhp @ 6500 rpm" : "30 bhp @ 9000 rpm",
-      maxTorque: base.id.includes("himalayan") ? "32 Nm @ 4250 rpm" : "24 Nm @ 7500 rpm",
+      engineCapacity: base.id.includes("himalayan")
+        ? "411 cc"
+        : base.id.includes("duke")
+          ? "249 cc"
+          : "155 cc",
+      maxPower: base.id.includes("himalayan")
+        ? "24.3 bhp @ 6500 rpm"
+        : "30 bhp @ 9000 rpm",
+      maxTorque: base.id.includes("himalayan")
+        ? "32 Nm @ 4250 rpm"
+        : "24 Nm @ 7500 rpm",
       mileage: base.id.includes("himalayan") ? "35 kmpl" : "40 kmpl",
       seatingCapacity: "2 Seater",
       kerbWeight: base.id.includes("himalayan") ? "199 kg" : "165 kg",
@@ -397,20 +543,28 @@ export function getVehicleDetails(id: string): VehicleDetail {
         { title: "Perfect for Trips", desc: "Mountains, highways & more" },
         { title: "Reliable Performance", desc: "Trusted by riders" },
       ],
-    };
+    }
   }
 
   if (base.category === "scooter") {
     return {
       ...base,
       badge: "Best City Commuter",
-      engineCapacity: base.fuelType === "Electric" ? "3.7 kWh Battery" : "124 cc",
-      maxPower: base.fuelType === "Electric" ? "8.5 kW Peak Power" : "8.2 bhp @ 6500 rpm",
-      maxTorque: base.fuelType === "Electric" ? "26 Nm Instant Torque" : "10.4 Nm @ 5000 rpm",
+      engineCapacity:
+        base.fuelType === "Electric" ? "3.7 kWh Battery" : "124 cc",
+      maxPower:
+        base.fuelType === "Electric"
+          ? "8.5 kW Peak Power"
+          : "8.2 bhp @ 6500 rpm",
+      maxTorque:
+        base.fuelType === "Electric"
+          ? "26 Nm Instant Torque"
+          : "10.4 Nm @ 5000 rpm",
       mileage: base.fuelType === "Electric" ? "145 km range" : "50 kmpl",
       seatingCapacity: "2 Seater",
       kerbWeight: "107 kg",
-      fuelTankCapacity: base.fuelType === "Electric" ? "Electric Charge" : "5.3 litres",
+      fuelTankCapacity:
+        base.fuelType === "Electric" ? "Electric Charge" : "5.3 litres",
       brakingSystem: "Combi Brake System (CBS)",
       gallery: [
         base.image,
@@ -427,18 +581,24 @@ export function getVehicleDetails(id: string): VehicleDetail {
         { title: "Ample Boot Storage", desc: "Store helmets and bags" },
         { title: "Instant Pickup", desc: "Smooth acceleration" },
       ],
-    };
+    }
   }
 
   // Cars
   return {
     ...base,
     badge: "Top Rated Car",
-    engineCapacity: base.id.includes("thar") || base.id.includes("fortuner") ? "2184 cc Turbo" : "1497 cc i-VTEC",
+    engineCapacity:
+      base.id.includes("thar") || base.id.includes("fortuner")
+        ? "2184 cc Turbo"
+        : "1497 cc i-VTEC",
     maxPower: "130 bhp @ 3750 rpm",
     maxTorque: "300 Nm @ 1600 rpm",
     mileage: base.fuelType === "Diesel" ? "18 kmpl" : "15 kmpl",
-    seatingCapacity: base.id.includes("innova") || base.id.includes("fortuner") ? "7 Seater" : "5 Seater",
+    seatingCapacity:
+      base.id.includes("innova") || base.id.includes("fortuner")
+        ? "7 Seater"
+        : "5 Seater",
     kerbWeight: "1750 kg",
     fuelTankCapacity: "57 litres",
     brakingSystem: "All Wheel Disc ABS",
@@ -458,32 +618,38 @@ export function getVehicleDetails(id: string): VehicleDetail {
       { title: "Powerful AC", desc: "Dual zone climate control" },
       { title: "Smooth Automatic", desc: "Effortless highway driving" },
     ],
-  };
+  }
 }
 
 export const FAQ_LIST = [
   {
     question: "What documents do I need to book?",
-    answer: "Original Driving License and a valid government ID (Aadhaar or Passport) are required at vehicle pickup.",
+    answer:
+      "Original Driving License and a valid government ID (Aadhaar or Passport) are required at vehicle pickup.",
   },
   {
     question: "What is the cancellation policy?",
-    answer: "Free cancellation up to 24 hours before trip start. 50% refund if cancelled within 24 hours.",
+    answer:
+      "Free cancellation up to 24 hours before trip start. 50% refund if cancelled within 24 hours.",
   },
   {
     question: "Is there a security deposit?",
-    answer: "A refundable security deposit of ₹1,000 - ₹3,000 (depending on vehicle type) is collected at pickup.",
+    answer:
+      "A refundable security deposit of ₹1,000 - ₹3,000 (depending on vehicle type) is collected at pickup.",
   },
   {
     question: "Is insurance included?",
-    answer: "Yes, basic third-party and comprehensive insurance is included with all rentals.",
+    answer:
+      "Yes, basic third-party and comprehensive insurance is included with all rentals.",
   },
   {
     question: "Can I extend my booking?",
-    answer: "Yes, extensions can be requested easily via your dashboard or customer support subject to vehicle availability.",
+    answer:
+      "Yes, extensions can be requested easily via your dashboard or customer support subject to vehicle availability.",
   },
   {
     question: "Can I take the bike to other cities?",
-    answer: "Yes! Inter-city travel and outstation road trips are allowed within state & national boundaries.",
+    answer:
+      "Yes! Inter-city travel and outstation road trips are allowed within state & national boundaries.",
   },
-];
+]
