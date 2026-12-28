@@ -117,30 +117,8 @@ export function Footer() {
 
             {/* Badges: sirf tabhi rakhein jab ye sach ho */}
             <div className="mt-5 flex max-w-[240px] items-center gap-5 border-t border-white/10 pt-4">
-              <div className="flex items-center gap-2">
-                <span
-                  className="relative block h-4 w-6 overflow-hidden rounded-[2px]"
-                  aria-hidden
-                >
-                  <span className="block h-1/3 bg-[#FF9933]" />
-                  <span className="block h-1/3 bg-white" />
-                  <span className="block h-1/3 bg-[#138808]" />
-                  <span className="absolute left-1/2 top-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#000080]" />
-                </span>
-                <p className="text-[10px] leading-tight text-white/60">
-                  <span className="block font-semibold text-white">Govt.</span>
-                  Recognized Startup
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Lock className="size-4 text-white/80" aria-hidden />
-                <p className="text-[10px] leading-tight text-white/60">
-                  <span className="block font-semibold text-white">
-                    ISO 27001
-                  </span>
-                  Certified
-                </p>
-              </div>
+              <div className="flex items-center gap-2"></div>
+              <div className="flex items-center gap-2"></div>
             </div>
           </div>
 
@@ -206,9 +184,9 @@ export function Footer() {
                 />
                 <div>
                   <p>
-                    HSR Layout, Bengaluru,
+                    Noida
                     <br />
-                    Karnataka, India
+                    Uttar Pradesh, India
                   </p>
                 </div>
               </li>
@@ -309,13 +287,6 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-center gap-1 lg:items-end lg:justify-self-end">
-            <Link
-              href="/api-tester"
-              className="inline-flex items-center gap-1.5 font-medium text-emerald-400 hover:underline"
-            >
-              <span className="size-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_2px_rgba(52,211,153,0.6)]" />
-              API Integration Console (5 Endpoints)
-            </Link>
             <p>Ride Your Way. Explore More.</p>
           </div>
         </div>
