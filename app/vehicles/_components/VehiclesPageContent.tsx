@@ -1137,7 +1137,6 @@
 //     </div>
 //   )
 // }
-
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
@@ -1262,6 +1261,10 @@ export function VehiclesPageContent() {
   useEffect(() => {
     setPage(1)
   }, [query, category, maxPrice, fuels, brands, sortBy])
+  // Phones open in list view
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 639px)").matches) setView("list")
+  }, [])
 
   const filtered = useMemo(
     () =>
@@ -1421,10 +1424,11 @@ export function VehiclesPageContent() {
       <Container className="pt-6">
         <div
           id="results"
-          className="grid scroll-mt-28 items-start gap-6 lg:grid-cols-[230px_1fr]"
+          className="grid scroll-mt-28 grid-cols-1 items-start gap-6 lg:grid-cols-[230px_1fr]"
         >
+          {/* Sticky filters with their own thin scrollbar on desktop */}
           <aside
-            className={`${showFilters ? "block" : "hidden"} space-y-6 rounded-2xl border border-line p-5 shadow-sm lg:block`}
+            className={`${showFilters ? "block" : "hidden"} space-y-6 rounded-2xl border border-line p-5 shadow-sm lg:sticky lg:top-28 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain [scrollbar-color:#d1d5db_transparent] [scrollbar-width:thin]`}
           >
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold">Filters</h2>
@@ -1464,7 +1468,7 @@ export function VehiclesPageContent() {
             {checks("Brand", allBrands, brands, setBrands)}
           </aside>
 
-          <main>
+          <main className="min-w-0">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="border-b-[3px] border-brand pb-1 text-lg font-bold">
                 Available vehicles ({filtered.length})
@@ -1523,7 +1527,7 @@ export function VehiclesPageContent() {
               </div>
             ) : (
               <div
-                className={`grid gap-4 ${view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3" : ""}`}
+                className={`grid grid-cols-1 gap-4 ${view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3" : ""}`}
               >
                 {items.map((v) => {
                   const liked = wishlist.includes(v.id)
@@ -1536,9 +1540,11 @@ export function VehiclesPageContent() {
                   return (
                     <article
                       key={v.id}
-                      className={`overflow-hidden rounded-xl border border-line shadow-sm transition-shadow hover:shadow-lg ${view === "list" ? "sm:grid sm:grid-cols-[260px_1fr]" : ""}`}
+                      className={`relative overflow-hidden rounded-xl border border-line shadow-sm transition-shadow hover:shadow-lg ${view === "list" ? "grid grid-cols-[40%_minmax(0,1fr)] sm:grid-cols-[260px_minmax(0,1fr)]" : ""}`}
                     >
-                      <div className="relative aspect-[16/9] bg-gray-100">
+                      <div
+                        className={`relative bg-gray-100 ${view === "list" ? "h-full min-h-[140px]" : "aspect-[16/9]"}`}
+                      >
                         <Link href={`/vehicles/${v.id}`}>
                           <Image
                             src={
@@ -1547,24 +1553,21 @@ export function VehiclesPageContent() {
                             }
                             alt={v.name}
                             fill
-                            sizes="(min-width: 1280px) 340px, (min-width: 640px) 50vw, 100vw"
-                            className="object-cover"
+                            sizes={
+                              view === "list"
+                                ? "(min-width: 640px) 260px, 40vw"
+                                : "(min-width: 1280px) 340px, (min-width: 640px) 50vw, 100vw"
+                            }
+                            className={
+                              view === "list"
+                                ? "object-contain"
+                                : "object-cover"
+                            }
                           />
                         </Link>
-                        <button
-                          onClick={() => setWishlist(toggle(wishlist, v.id))}
-                          aria-label={
-                            liked ? "Remove from wishlist" : "Add to wishlist"
-                          }
-                          className="absolute left-2 top-2 rounded-full bg-white/90 p-2 shadow"
-                        >
-                          <Heart
-                            className={`size-4 ${liked ? "fill-brand text-brand" : "text-gray-500"}`}
-                          />
-                        </button>
                         {v.stock !== undefined && (
                           <span
-                            className={`absolute right-2 top-2 rounded-full px-3 py-1 text-xs font-bold ${v.stock > 2 ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}
+                            className={`absolute rounded-full px-2 py-0.5 text-[10px] font-bold sm:px-3 sm:py-1 sm:text-xs ${view === "list" ? "bottom-1.5 left-1.5" : "left-2 top-2"} ${v.stock > 2 ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}
                           >
                             {v.stock > 2
                               ? "Available"
@@ -1574,14 +1577,18 @@ export function VehiclesPageContent() {
                           </span>
                         )}
                       </div>
-                      <div className="p-3">
-                        <h3 className="truncate font-bold">{v.name}</h3>
+                      <div className="min-w-0 p-2.5 sm:p-3">
+                        <h3
+                          className={`truncate text-sm font-bold sm:text-base ${view === "list" ? "pr-10 sm:pr-12" : ""}`}
+                        >
+                          {v.name}
+                        </h3>
                         <p className="mt-1 flex items-center gap-1 text-xs text-muted">
                           <Star className="size-3.5 fill-brand text-brand" />
                           <b className="text-brand">{v.rating}</b> ({v.reviews}{" "}
                           reviews)
                         </p>
-                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/80">
+                        <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink/80">
                           <span className="flex items-center gap-1">
                             <Fuel className="size-3.5" />
                             {v.fuelType}
@@ -1594,19 +1601,20 @@ export function VehiclesPageContent() {
                             </span>
                           )}
                         </div>
-                        <p className="mt-3 text-xl font-extrabold text-brand">
+                        <p className="mt-2 text-lg font-extrabold text-brand sm:text-xl">
                           ₹{v.pricePerDay.toLocaleString("en-IN")}
                           <span className="text-xs font-semibold text-ink">
                             {" "}
                             /day
                           </span>
                         </p>
-                        <div className="mt-2 grid grid-cols-2 gap-2 text-xs font-bold">
+                        <div className="mt-2 grid grid-cols-2 gap-1.5 whitespace-nowrap text-[11px] font-bold sm:gap-2 sm:text-xs">
                           <Link
                             href={`/vehicles/${v.id}`}
                             className="flex items-center justify-center gap-1 rounded-full border border-brand/40 py-2 text-brand"
                           >
-                            <Eye className="size-3.5" /> View details
+                            <Eye className="hidden size-3.5 sm:block" /> View
+                            details
                           </Link>
                           <Link
                             href={`/vehicles/${v.id}/book`}
@@ -1616,6 +1624,20 @@ export function VehiclesPageContent() {
                           </Link>
                         </div>
                       </div>
+                      {/* Wishlist: top-right of the card in both views */}
+                      <button
+                        type="button"
+                        onClick={() => setWishlist(toggle(wishlist, v.id))}
+                        aria-label={
+                          liked ? "Remove from wishlist" : "Add to wishlist"
+                        }
+                        aria-pressed={liked}
+                        className={`absolute right-2 top-2 rounded-full p-1.5 transition-colors sm:right-3 sm:top-3 sm:p-2 ${view === "list" ? "border border-line bg-white hover:border-brand" : "bg-white/90 shadow hover:bg-white"}`}
+                      >
+                        <Heart
+                          className={`size-4 ${liked ? "fill-brand text-brand" : "text-gray-500"}`}
+                        />
+                      </button>
                     </article>
                   )
                 })}
@@ -1649,10 +1671,13 @@ export function VehiclesPageContent() {
           </main>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-4 rounded-xl bg-gray-50 p-4 lg:grid-cols-4">
+        {/* Trust strip */}
+        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {TRUST.map(({ Icon, title, text }) => (
-            <div key={title} className="flex items-center justify-center gap-3">
-              <Icon className="size-6 shrink-0 text-brand" />
+            <div key={title} className="flex items-center gap-4 bg-white p-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-red-50 text-brand">
+                <Icon className="size-5" />
+              </span>
               <div>
                 <p className="text-sm font-bold">{title}</p>
                 <p className="text-xs text-muted">{text}</p>
@@ -1661,23 +1686,38 @@ export function VehiclesPageContent() {
           ))}
         </div>
 
-        <div className="mt-4 flex flex-col items-start gap-4 rounded-2xl bg-gradient-to-r from-black via-brand to-black p-7 text-white md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-2xl font-extrabold">Travel more. Pay less.</h2>
-            <p className="text-sm">Book your ride today with RYPP</p>
+        {/* CTA banner */}
+        <div className="relative isolate mt-6 overflow-hidden rounded-2xl bg-ink p-6 text-white sm:p-10">
+          <Image
+            src={HERO}
+            alt=""
+            fill
+            sizes="100vw"
+            className="-z-10 object-cover opacity-25"
+          />
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                Travel more. Pay less.
+              </h2>
+              <p className="mt-2 text-sm text-white/75">
+                Book your ride today with RYPP
+              </p>
+              <p className="mt-4 flex items-center gap-2 text-sm font-semibold">
+                <MapPin className="size-4 text-brand" /> Haridwar and Rishikesh
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                clearAll()
+                goToResults()
+              }}
+              className={`${red} w-full shrink-0 rounded-xl px-7 py-3.5 text-sm font-bold md:w-auto`}
+            >
+              Explore vehicles
+            </button>
           </div>
-          <button
-            onClick={() => {
-              clearAll()
-              goToResults()
-            }}
-            className="rounded-full bg-white px-6 py-3 text-sm font-bold text-brand"
-          >
-            Explore vehicles
-          </button>
-          <p className="flex items-center gap-2 text-lg font-bold">
-            <MapPin className="size-7" /> Haridwar · Rishikesh
-          </p>
         </div>
 
         {TESTIMONIALS.length > 0 && (
